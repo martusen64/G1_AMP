@@ -5,7 +5,18 @@
 
 """Paths and configurations for project-owned assets."""
 
+import importlib.metadata
+import os
 from pathlib import Path
 
 G1_AMP_ASSETS_DIR = Path(__file__).resolve().parent / "data"
 """Path to project-owned asset data."""
+
+try:
+    __version__ = importlib.metadata.version("isaaclab_assets")
+except importlib.metadata.PackageNotFoundError:
+    __version__ = "0.0.0"
+
+from isaaclab.utils.module import lazy_export
+
+lazy_export()
